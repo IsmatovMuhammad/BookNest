@@ -1,6 +1,7 @@
 using Application.DTOs.Genres;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -17,9 +18,9 @@ public class GenresControllers(
     private ILogger<GenresControllers> _logger = logger;
 
     [HttpGet]
-    public async Task<ActionResult<ApiResponse<List<GenresResponseDto>>>> GetGenres()
+    public async Task<ActionResult<ApiResponse<List<GenresResponseDto>>>> GetGenres(GenreFilter genreFilter)
     {
-        return await service.GetGenres();
+        return await service.GetGenres(genreFilter);
     }
 
     [HttpPost]
@@ -41,8 +42,8 @@ public class GenresControllers(
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<ApiResponse<GenresResponseDto>>> GetGenr(int id)
+    public async Task<ActionResult<ApiResponse<GenresResponseDto>>> GetGenr(GenreFilter genreFilter, int id)
     {
-        return await service.GetGenr(id);
+        return await service.GetGenr(genreFilter, id);
     }
 }

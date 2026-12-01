@@ -2,6 +2,7 @@ using System.Net;
 using Application.DTOs.Genres;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -32,9 +33,9 @@ public class GenreService(IGenresRepository genresRepository): IGenreService
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Not Deleted !", conn);
     }
 
-    public async Task<ApiResponse<GenresResponseDto>> GetGenr(int id)
+    public async Task<ApiResponse<GenresResponseDto>> GetGenr(GenreFilter genreFilter, int id)
     {
-        var genr = await repository.GetGenr(id);
+        var genr = await repository.GetGenr(genreFilter,id);
         var genr1 = new GenresResponseDto()
         {
             Id = genr.Id,
@@ -43,9 +44,9 @@ public class GenreService(IGenresRepository genresRepository): IGenreService
         return new ApiResponse<GenresResponseDto>(HttpStatusCode.OK, "Genre by id. ", genr1);
     }
 
-    public async Task<ApiResponse<List<GenresResponseDto>>> GetGenres()
+    public async Task<ApiResponse<List<GenresResponseDto>>> GetGenres(GenreFilter genreFilter)
     {
-        var genr = await repository.GetGenres();
+        var genr = await repository.GetGenres(genreFilter);
         var genr1 = genr.Select(s => new GenresResponseDto
         {
             Id = s.Id,

@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using Dapper;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -30,13 +31,13 @@ public class AuthorRepository(Database database) : IAuthorRepository
         return res > 0;
     }
 
-    public async Task<Author> GetAuthor(int id)
+    public async Task<Author> GetAuthor(AuthorFilter authorFilter, int id)
     {
         var res = await data.Authors.FirstOrDefaultAsync(x => x.Id == id);
         return res??new();
     }
 
-    public async Task<List<Author>> GetAuthors()
+    public async Task<List<Author>> GetAuthors(AuthorFilter authorFilter)
     {
         return await data.Authors.ToListAsync();
     }

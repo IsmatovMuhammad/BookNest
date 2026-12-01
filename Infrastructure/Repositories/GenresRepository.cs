@@ -2,6 +2,7 @@ using System.Data;
 using System.Data.Common;
 using System.Security.Cryptography;
 using Dapper;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -33,14 +34,14 @@ public class GenresRepository(Database database) : IGenresRepository
         return res > 0;
     }
 
-    public async Task<Genres> GetGenr(int id)
+    public async Task<Genres> GetGenr(GenreFilter genreFilter, int id)
     {
         var res = await data.Genrs.FirstOrDefaultAsync(x => x.Id == id);
         return res??new();
     }
 
 
-    public async Task<List<Genres>> GetGenres()
+    public async Task<List<Genres>> GetGenres(GenreFilter genreFilter)
     {
         return await data.Genrs.ToListAsync();
     }

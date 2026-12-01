@@ -4,6 +4,7 @@ using System.Net;
 using Application.DTOs.Book;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Repositories;
@@ -36,9 +37,9 @@ public class BookService(IBookRepository repository1) : IBookService
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Not Deleted !", conn);
     }
 
-    public async Task<ApiResponse<BookResponseDto>> GetBook(int id)
+    public async Task<ApiResponse<BookResponseDto>> GetBook(BookFilter bookFilter, int id)
     {
-        var bo = await repository.GetBook(id);
+        var bo = await repository.GetBook(bookFilter, id);
         var book = new BookResponseDto
         {
             Id = bo.Id,
@@ -49,9 +50,9 @@ public class BookService(IBookRepository repository1) : IBookService
         return new ApiResponse<BookResponseDto>(HttpStatusCode.OK, "Book by id", book);
     }
 
-    public async Task<ApiResponse<List<BookResponseDto>>> GetBooks()
+    public async Task<ApiResponse<List<BookResponseDto>>> GetBooks(BookFilter bookFilter)
     {
-        var book = await repository.GetBooks();
+        var book = await repository.GetBooks(bookFilter);
         var book1 = book.Select(s => new BookResponseDto
         {
             Id = s.Id,

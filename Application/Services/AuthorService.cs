@@ -2,6 +2,7 @@ using System.Net;
 using Application.DTOs.Author;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Microsoft.AspNetCore.Mvc.Diagnostics;
@@ -34,9 +35,9 @@ public class AuthorService(IAuthorRepository repository1) : IAuthorService
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Author not deleted !");
     }
 
-    public async Task<ApiResponse<AuthorResponseDto>> GetAuthor(int id)
+    public async Task<ApiResponse<AuthorResponseDto>> GetAuthor(AuthorFilter authorFilter, int id)
     {
-        var auth = await repository.GetAuthor(id);
+        var auth = await repository.GetAuthor(authorFilter, id);
         var data = new AuthorResponseDto
         {
             Id = auth.Id,
@@ -47,9 +48,9 @@ public class AuthorService(IAuthorRepository repository1) : IAuthorService
         return new ApiResponse<AuthorResponseDto>(HttpStatusCode.OK, "Author by id. ", data);
     }
 
-    public async Task<ApiResponse<List<AuthorResponseDto>>> GetAuthors()
+    public async Task<ApiResponse<List<AuthorResponseDto>>> GetAuthors(AuthorFilter authorFilter)
     {
-        var auth = await repository.GetAuthors();
+        var auth = await repository.GetAuthors(authorFilter);
         var data = auth.Select(s => new AuthorResponseDto
         {
             Id = s.Id,

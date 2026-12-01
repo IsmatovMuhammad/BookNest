@@ -1,6 +1,7 @@
 using Application.DTOs.Book;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,9 +20,9 @@ public class BookControllers(
     private ILogger<BookControllers> _logger = logger;
 
     [HttpGet]
-    public async Task<ActionResult<ApiResponse<List<BookResponseDto>>>> GetBooks()
+    public async Task<ActionResult<ApiResponse<List<BookResponseDto>>>> GetBooks(BookFilter bookFilter)
     {
-        return await book.GetBooks();
+        return await book.GetBooks(bookFilter);
     }
 
     [HttpPost]
@@ -43,8 +44,8 @@ public class BookControllers(
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<ApiResponse<BookResponseDto>>> GetBook(int id)
+    public async Task<ActionResult<ApiResponse<BookResponseDto>>> GetBook(BookFilter bookFilter, int id)
     {
-        return await book.GetBook(id);
+        return await book.GetBook(bookFilter, id);
     }
 }

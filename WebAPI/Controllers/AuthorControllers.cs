@@ -1,6 +1,7 @@
 using Application.DTOs.Author;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -17,9 +18,9 @@ public class AuthorControllers(
     private IAuthorService auth = authorService;
     
     [HttpGet]
-    public async Task<ActionResult<ApiResponse<List<AuthorResponseDto>>>> GetAuthors()
+    public async Task<ActionResult<ApiResponse<List<AuthorResponseDto>>>> GetAuthors(AuthorFilter authorFilter)
     {
-        return await auth.GetAuthors();
+        return await auth.GetAuthors(authorFilter);
     }
 
     [HttpPost]
@@ -41,8 +42,8 @@ public class AuthorControllers(
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<ApiResponse<AuthorResponseDto>>> GetAuthor(int id)
+    public async Task<ActionResult<ApiResponse<AuthorResponseDto>>> GetAuthor(AuthorFilter authorFilter, int id)
     {
-        return await auth.GetAuthor(id);
+        return await auth.GetAuthor(authorFilter, id);
     }
 }

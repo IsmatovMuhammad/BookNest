@@ -1,5 +1,6 @@
 using System.Data.Common;
 using Dapper;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -30,13 +31,13 @@ public class BookRepository(Database database) : IBookRepository
         return res > 0;
     }
 
-    public async Task<Book> GetBook(int id)
+    public async Task<Book> GetBook(BookFilter bookFilter, int id)
     {
         var res = await data.Books.FirstOrDefaultAsync(x => x.Id == id);
         return res??new();
     }
 
-    public async Task<List<Book>> GetBooks()
+    public async Task<List<Book>> GetBooks(BookFilter bookFilter)
     {
         return await data.Books.ToListAsync();
     }
